@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="max-w-2xl mx-auto glass-panel p-8 rounded-3xl border border-gray-800/80">
+    <div class="mb-8">
+        <h2 class="text-2xl font-bold bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">Profile Node Preferences</h2>
+        <p class="text-gray-400 text-sm mt-1">Configure systemic architecture constraints and functional thresholds</p>
+    </div>
+    
+    <form method="POST" class="space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+                <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Ecosystem Currency Standard</label>
+                <select name="currency" class="w-full bg-gray-950 border border-gray-800 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-indigo-500 transition">
+                    <option value="₹" {% if current_user.currency == '₹' %}selected{% endif %}>INR (₹)</option>
+                    <option value="$" {% if current_user.currency == '$' %}selected{% endif %}>USD ($)</option>
+                    <option value="€" {% if current_user.currency == '€' %}selected{% endif %}>EUR (€)</option>
+                    <option value="£" {% if current_user.currency == '£' %}selected{% endif %}>GBP (£)</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Monthly Spending Budget Safety Guard</label>
+                <input type="number" name="budget" step="0.01" value="{{ current_user.monthly_budget }}" class="w-full bg-gray-950 border border-gray-800 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-indigo-500 transition">
+            </div>
+        </div>
+
+        <div class="border-t border-gray-900 my-6 pt-6">
+            <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Rotate Authorization Encryption Password</label>
+            <input type="password" name="password" placeholder="Leave empty to maintain standard operational hash sequence" class="w-full bg-gray-950 border border-gray-800 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-indigo-500 transition">
+        </div>
+
+        <div class="flex justify-end gap-3 pt-4">
+            <button type="submit" class="px-6 py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl tracking-wide shadow-lg shadow-indigo-600/20 transition">Commit Parameter Mutation</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

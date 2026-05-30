@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+    
+    <div class="glass-panel p-6 rounded-3xl border border-gray-800/80 h-fit">
+        <h2 class="text-xl font-bold text-white mb-6">Log Allocation Entry</h2>
+        <form method="POST" class="space-y-4">
+            <input type="hidden" name="action" value="add">
+            <div>
+                <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Directional Type</label>
+                <select name="type" class="w-full bg-gray-950 border border-gray-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-indigo-500 transition">
+                    <option value="expense">Outbound Expenditure Vector</option>
+                    <option value="income">Inbound Valuation Node</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Quantum Sum Value</label>
+                <input type="number" name="amount" step="0.01" required class="w-full bg-gray-950 border border-gray-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-indigo-500 transition">
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Structural Category Channel</label>
+                <select name="category" class="w-full bg-gray-950 border border-gray-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-indigo-500 transition">
+                    {% for cat in categories %}
+                    <option value="{{ cat }}">{{ cat }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Timestamp Date Event</label>
+                <input type="date" name="date" required class="w-full bg-gray-950 border border-gray-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-indigo-500 transition">
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Metatag Context Description</label>
+                <input type="text" name="description" class="w-full bg-gray-950 border border-gray-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-indigo-500 transition">
+            </div>
+            <button type="submit" class="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl tracking-wide shadow-lg shadow-indigo-600/20 transition mt-2">Commit Metric Block</button>
+        </form>
+    </div>
+
+    <div class="lg:col-span-2 space-y-6">
+        <div class="glass-panel p-4 rounded-2xl flex flex-wrap gap-3 items-center justify-between border border-gray-800/60">
+            <div class="flex gap-2">
+                <a href="{{ url_for('transactions') }}" class="px-3 py-1.5 rounded-lg bg-gray-950 border border-gray-800 text-xs font-semibold text-gray-400 hover:text-white">Clear Parameters</a>
+                <a href="?type=expense" class="px-3 py-1.5 rounded-lg bg-rose-950/20 text-rose-400 border border-rose-900/30 text-xs font-semibold">Expenditure Vectors Only</a>
+                <a href="?type=income" class="px-3 py-1.5 rounded-lg bg-emerald-950/20 text-emerald-400 border border-emerald-900/30 text-xs font-semibold">Valuations Only</a>
+            </div>
+        </div>
+
+        <div class="glass-panel rounded-2xl overflow-hidden border border-gray-800">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-gray-950/80 border-b border-gray-800 text-xs uppercase font-bold tracking-widest text-gray-400">
+                            <th class="p-4">Timestamp Date</th>
+                            <th class="p-4">Vector Node Channel</th>
+                            <th class="p-4">Context Matrix Note</th>
+                            <th class="p-4 text-right">Value Quantum</th>
+                            <th class="p-4 text-center">Engine Terminus</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-900/60 text-sm text-gray-300">
+                        {% for t in transactions %}
+                        <tr class="hover:bg-gray-950/40 transition">
+                            <td class="p-4">{{ t.date }}</td>
+                            <td class="p-4"><span class="px-2.5 py-1 bg-gray-900 border border-gray-800 text-xs rounded-md font-medium text-gray-400">{{ t.category }}</span></td>
+                            <td class="p-4 font-medium text-white">{{ t.description or '-' }}</td>
+                            <td class="p-4 text-right font-bold {% if t.type == 'income' %} text-emerald-400 {% else %} text-rose-400 {% endif %}">
+                                {% if t.type == 'income' %}+{% else %}-{% endif %}{{ current_user.currency }}{{ t.amount }}
+                            </td>
+                            <td class="p-4 text-center">
+                                <form method="POST" class="inline">
+                                    <input type="hidden" name="action" value="delete">
+                                    <input type="hidden" name="id" value="{{ t.id }}">
+                                    <button type="submit" class="text-xs text-rose-400/70 hover:text-rose-400 hover:underline">Purge</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="5" class="p-8 text-center text-xs text-gray-500 tracking-wider">No transactional operational paths parsed in system configuration parameters.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
